@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+        EPR786 – Professional Experience Portfolio
+
+        This homepage introduces the portfolio, outlines its purpose and provides
+        clear navigation to each of the seven Australian Professional Standards
+        for Teachers (Graduate). The semantic structure and descriptive meta
+        information support accessibility and responsiveness across devices.
+    -->
+    <title>EPR786 Professional Experience Portfolio</title>
+    <!-- Meta description improves SEO and provides a summary of the portfolio -->
+    <meta name="description" content="Professional Experience portfolio showcasing evidence of growth aligned with the Australian Professional Standards for Teachers." />
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+    <style>
+        /* ------------------------------------------------------------------ */
+        /* Embedded overrides and modernised styles for the homepage          */
+        /* These rules extend the external stylesheet and implement a sleek   */
+        /* layout with a hero section, responsive grid cards and improved     */
+        /* accessibility.                                                     */
+        /* ------------------------------------------------------------------ */
+        /* Skip link */
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            white-space: nowrap;
+            clip: rect(0 0 0 0);
+            z-index: -1000;
+        }
+        .skip-link:focus {
+            position: static;
+            width: auto;
+            height: auto;
+            clip: auto;
+            white-space: normal;
+            margin: 1rem;
+            background-color: var(--colour-secondary);
+            color: var(--colour-white);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            text-decoration: none;
+            z-index: 1000;
+        }
+        /* Hero */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--colour-white);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        .hero-content {
+            flex: 1 1 320px;
+            padding: 2rem;
+        }
+        .hero-content h2 {
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--colour-primary);
+        }
+        .hero-content p {
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: var(--colour-text);
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: var(--colour-secondary);
+            color: var(--colour-white);
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .cta-button:hover,
+        .cta-button:focus {
+            background-color: #4da3a8;
+            transform: translateY(-2px);
+            outline: none;
+        }
+        .hero-image {
+            flex: 1 1 320px;
+            text-align: center;
+        }
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        /* Standards section */
+        .standards-section > h2 {
+            text-align: center;
+            font-size: 1.75rem;
+            color: var(--colour-primary);
+            margin-bottom: 1rem;
+        }
+        .standard-category {
+            margin-top: 2rem;
+        }
+        .standard-category h3 {
+            font-size: 1.3rem;
+            color: var(--colour-primary);
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.3rem;
+        }
+        .standards-grid {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        }
+        .standard-card {
+            display: flex;
+            align-items: flex-start;
+            padding: 1.25rem;
+            background-color: var(--colour-white);
+            border: 1px solid #e2e8f0;
+            border-left-width: 4px;
+            border-radius: 8px;
+            text-decoration: none;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .standard-card:hover,
+        .standard-card:focus {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+        }
+        .standard-card .standard-icon {
+            width: 32px;
+            height: 32px;
+            margin-right: 1rem;
+            flex-shrink: 0;
+            fill: currentColor;
+        }
+        .standard-card .card-content {
+            flex: 1;
+        }
+        .standard-card .standard-number {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: currentColor;
+        }
+        .standard-card .standard-text {
+            margin-top: 0.25rem;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            color: var(--colour-text);
+        }
+        /* Domain-specific accents */
+        .standard-card.tile-knowledge {
+            border-left-color: #017b7e;
+            color: #017b7e;
+            background-color: var(--colour-white);
+        }
+        .standard-card.tile-practice {
+            border-left-color: #4c4185;
+            color: #4c4185;
+            background-color: var(--colour-white);
+        }
+        .standard-card.tile-engagement {
+            border-left-color: #2149a0;
+            color: #2149a0;
+            background-color: var(--colour-white);
+        }
+        @media (max-width: 700px) {
+            .hero {
+                flex-direction: column;
+            }
+            .hero-image,
+            .hero-content {
+                flex: 1 1 100%;
+                text-align: center;
+            }
+            .hero-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <header class="site-header">
+        <h1>Professional Experience Portfolio</h1>
+        <p class="subtitle">EPR786 – Graduate Teacher Evidence</p>
+        <nav aria-label="Main site navigation">
+            <ul class="nav-list">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="standard-1.html">Standard 1</a></li>
+                <li><a href="standard-2.html">Standard 2</a></li>
+                <li><a href="standard-3.html">Standard 3</a></li>
+                <li><a href="standard-4.html">Standard 4</a></li>
+                <li><a href="standard-5.html">Standard 5</a></li>
+                <li><a href="standard-6.html">Standard 6</a></li>
+                <li><a href="standard-7.html">Standard 7</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main-content">
+        <!-- Hero section introduces the portfolio and invites exploration -->
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Showcasing evidence of professional growth</h2>
+                <p>Discover curated artefacts and reflections demonstrating competence across the Australian Professional Standards for Teachers.</p>
+                <a href="#standards" class="cta-button">Explore the Standards</a>
+            </div>
+            <div class="hero-image">
+                <img src="hero-image.png" alt="Abstract illustration representing professional growth and education" />
+            </div>
+        </section>
+
+        <section class="intro">
+            <h2>Welcome</h2>
+            <p>
+                This portfolio has been created for the Deakin University unit
+                <em>EPR786 – Professional Experience</em>. Its purpose is to
+                showcase evidence of learning and practice aligned with the
+                <a href="https://www.aitsl.edu.au/standards" target="_blank" rel="noopener">Australian
+                Professional Standards for Teachers</a> at the Graduate level.
+                Each standard page contains curated artefacts, reflective
+                commentaries and references that demonstrate competence across
+                focus areas and compliance with the Graduate Teacher
+                expectations.
+            </p>
+            <p>
+                The portfolio is designed with accessibility and readability in
+                mind. A modular layout, clear navigation, and harmonious colour
+                palette support a professional presentation. Please explore the
+                standards below to review artefacts and reflections that
+                represent professional growth in teaching practice.
+            </p>
+        </section>
+
+        <!-- Standards section groups the seven AITSL domains into clear categories -->
+        <section id="standards" class="standards-section">
+            <h2>Australian Professional Standards for Teachers</h2>
+
+            <!-- Professional Knowledge standards -->
+            <div class="standard-category">
+                <h3>Professional Knowledge</h3>
+                <ul class="standards-grid">
+                    <li>
+                        <a href="standard-1.html" class="standard-card tile-knowledge">
+                            <svg class="standard-icon" aria-hidden="true" viewBox="0 0 640 512">
+                                <path d="M160 64c0-35.3 28.7-64 64-64L576 0c35.3 0 64 28.7 64 64l0 288c0 35.3-28.7 64-64 64l-239.2 0c-11.8-25.5-29.9-47.5-52.4-64l99.6 0 0-32c0-17.7 14.3-32 32-32l64 0c17.7 0 32 14.3 32 32l0 32 64 0 0-288L224 64l0 49.1C205.2 102.2 183.3 96 160 96l0-32zm0 64a96 96 0 1 1 0 192 96 96 0 1 1 0-192zM133.3 352l53.3 0C260.3 352 320 411.7 320 485.3c0 14.7-11.9 26.7-26.7 26.7L26.7 512C11.9 512 0 500.1 0 485.3C0 411.7 59.7 352 133.3 352z"></path>
+                            </svg>
+                            <div class="card-content">
+                                <span class="standard-number">Standard 1</span>
+                                <p class="standard-text">Know students and how they learn</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="standard-2.html" class="standard-card tile-knowledge">
+                            <svg class="standard-icon" aria-hidden="true" viewBox="0 0 640 512">
+                                <path d="M249.6 471.5c10.8 3.8 22.4-4.1 22.4-15.5l0-377.4c0-4.2-1.6-8.4-5-11C247.4 52 202.4 32 144 32C93.5 32 46.3 45.3 18.1 56.1C6.8 60.5 0 71.7 0 83.8L0 454.1c0 11.9 12.8 20.2 24.1 16.5C55.6 460.1 105.5 448 144 448c33.9 0 79 14 105.6 23.5zm76.8 0C353 462 398.1 448 432 448c38.5 0 88.4 12.1 119.9 22.6c11.3 3.8 24.1-4.6 24.1-16.5l0-370.3c0-12.1-6.8-23.3-18.1-27.6C529.7 45.3 482.5 32 432 32c-58.4 0-103.4 20-123 35.6c-3.3 2.6-5 6.8-5 11L304 456c0 11.4 11.7 19.3 22.4 15.5z"></path>
+                            </svg>
+                            <div class="card-content">
+                                <span class="standard-number">Standard 2</span>
+                                <p class="standard-text">Know the content and how to teach it</p>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Professional Practice standards -->
+            <div class="standard-category">
+                <h3>Professional Practice</h3>
+                <ul class="standards-grid">
+                    <li>
+                        <a href="standard-3.html" class="standard-card tile-practice">
+                            <svg class="standard-icon" aria-hidden="true" viewBox="0 0 448 512">
+                                <path d="M128 0c17.7 0 32 14.3 32 32l0 32 128 0 0-32c0-17.7 14.3-32 32-32s32 14.3 32 32l0 32 48 0c26.5 0 48 21.5 48 48l0 48L0 160l0-48C0 85.5 21.5 64 48 64l48 0 0-32c0-17.7 14.3-32 32-32zM0 192l448 0 0 272c0 26.5-21.5 48-48 48L48 512c-26.5 0-48-21.5-48-48L0 192zM329 305c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-95 95-47-47c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l64 64c9.4 9.4 24.6 9.4 33.9 0L329 305z"></path>
+                            </svg>
+                            <div class="card-content">
+                                <span class="standard-number">Standard 3</span>
+                                <p class="standard-text">Plan for and implement effective teaching and learning</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="standard-4.html" class="standard-card tile-practice">
+                            <svg class="standard-icon" aria-hidden="true" viewBox="0 0 512 512">
+                                <path d="M256 0c4.6 0 9.2 1 13.4 2.9L457.7 82.8c22 9.3 38.4 31 38.3 57.2c-.5 99.2-41.3 280.7-213.6 363.2c-16.7 8-36.1 8-52.8 0C57.3 420.7 16.5 239.2 16 140c-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.8 1 251.4 0 256 0zm0 66.8l0 378.1C394 378 431.1 230.1 432 141.4L256 66.8s0 0 0 0z"></path>
+                            </svg>
+                            <div class="card-content">
+                                <span class="standard-number">Standard 4</span>
+                                <p class="standard-text">Create and maintain supportive and safe learning environments</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="standard-5.html" class="standard-card tile-practice">
+                            <svg class="standard-icon" aria-hidden="true" viewBox="0 0 384 512">
+                                <path d="M192 0c-41.8 0-77.4 26.7-90.5 64L64 64C28.7 64 0 92.7 0 128L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64l-37.5 0C269.4 26.7 233.8 0 192 0zm0 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM72 272a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zm104-16l128 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-128 0c-8.8 0-16-7.2-16-16s7.2-16 16-16zM72 368a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zm88 0c0-8.8 7.2-16 16-16l128 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-128 0c-8.8 0-16-7.2-16-16z"></path>
+                            </svg>
+                            <div class="card-content">
+                                <span class="standard-number">Standard 5</span>
+                                <p class="standard-text">Assess, provide feedback and report on student learning</p>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Professional Engagement standards -->
+            <div class="standard-category">
+                <h3>Professional Engagement</h3>
+                <ul class="standards-grid">
+                    <li>
+                        <a href="standard-6.html" class="standard-card tile-engagement">
+                            <svg class="standard-icon" aria-hidden="true" viewBox="0 0 384 512">
+                                <path d="M272 384c9.6-31.9 29.5-59.1 49.2-86.2c0 0 0 0 0 0c5.2-7.1 10.4-14.2 15.4-21.4c19.8-28.5 31.4-63 31.4-100.3C368 78.8 289.2 0 192 0S16 78.8 16 176c0 37.3 11.6 71.9 31.4 100.3c5 7.2 10.2 14.3 15.4 21.4c0 0 0 0 0 0c19.8 27.1 39.7 54.4 49.2 86.2l160 0zM192 512c44.2 0 80-35.8 80-80l0-16-160 0 0 16c0 44.2 35.8 80 80 80zM112 176c0 8.8-7.2 16-16 16s-16-7.2-16-16c0-61.9 50.1-112 112-112c8.8 0 16 7.2 16 16s-7.2 16-16 16c-44.2 0-80 35.8-80 80z"></path>
+                            </svg>
+                            <div class="card-content">
+                                <span class="standard-number">Standard 6</span>
+                                <p class="standard-text">Engage in professional learning</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="standard-7.html" class="standard-card tile-engagement">
+                            <svg class="standard-icon" aria-hidden="true" viewBox="0 0 640 512">
+                                <path d="M144 0a80 80 0 1 1 0 160A80 80 0 1 1 144 0zM512 0a80 80 0 1 1 0 160A80 80 0 1 1 512 0zM0 298.7C0 239.8 47.8 192 106.7 192l42.7 0c15.9 0 31 3.5 44.6 9.7c-1.3 7.2-1.9 14.7-1.9 22.3c0 38.2 16.8 72.5 43.3 96c-.2 0-.4 0-.7 0L21.3 320C9.6 320 0 310.4 0 298.7zM405.3 320c-.2 0-.4 0-.7 0c26.6-23.5 43.3-57.8 43.3-96c0-7.6-.7-15-1.9-22.3c13.6-6.3 28.7-9.7 44.6-9.7l42.7 0C592.2 192 640 239.8 640 298.7c0 11.8-9.6 21.3-21.3 21.3l-213.3 0zM224 224a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zM128 485.3C128 411.7 187.7 352 261.3 352l117.3 0C452.3 352 512 411.7 512 485.3c0 14.7-11.9 26.7-26.7 26.7l-330.7 0c-14.7 0-26.7-11.9-26.7-26.7z"></path>
+                            </svg>
+                            <div class="card-content">
+                                <span class="standard-number">Standard 7</span>
+                                <p class="standard-text">Engage professionally with colleagues and the community</p>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+    <footer>
+        <p>&copy; 2025 Your Name. All rights reserved.</p>
+        <p>This portfolio is presented in accordance with the Australian
+            Professional Standards for Teachers and aims to meet WCAG 2.1 Level AA
+            accessibility guidelines.</p>
+    </footer>
+    <!--
+        ### 📌 Developer’s Internal Reflection
+        - Decision to use a grid of tiles on the homepage was informed by the
+          need for an intuitive navigation structure. The grid ensures each
+          standard is given equal prominence and encourages exploration.
+        - A calm colour palette (navy and teal) with ample whitespace
+          aligns with The Principles of Beautiful Web Design, conveying
+          professionalism and readability.
+        - Content is organised using semantic HTML elements (<header>, <nav>,
+          <main>, <footer>) to enhance accessibility and SEO.
+        - If more time were available, adding a hero image or personalised
+          branding could further enhance the visual appeal without detracting
+          from usability.
+    -->
+</body>
+</html>
